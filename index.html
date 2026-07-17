@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cris & Juls — 25.09.2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --beige:#f4ead9;
+    --lavender:#b6a4d4;
+    --lavender-deep:#8d74b5;
+    --ink:#453b52;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--beige);
+    color:var(--ink);
+    font-family:'Montserrat', sans-serif;
+    font-weight:300;
+  }
+
+  .invite{
+    max-width:640px;
+    margin:0 auto;
+    background:var(--beige);
+    box-shadow:0 0 80px rgba(69,59,82,.10);
+    overflow:hidden;
+  }
+
+  /* HERO */
+  .hero{
+    position:relative;
+    width:100%;
+    height:100svh;
+    overflow:hidden;
+  }
+  .hero img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center 78%;
+    display:block;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    left:0; right:0; bottom:0;
+    height:14%;
+    background:linear-gradient(180deg, rgba(182,164,212,0) 0%, var(--lavender) 100%);
+  }
+  .hero-text{
+    position:absolute;
+    top:9%;
+    left:0; right:0;
+    z-index:2;
+    text-align:center;
+    padding:0 8%;
+  }
+  .hero-names{
+    font-family:'Montserrat', sans-serif;
+    font-weight:400;
+    font-size:clamp(3rem, 12vw, 4.6rem);
+    letter-spacing:.02em;
+    color:var(--beige);
+    text-shadow:0 1px 18px rgba(30,25,38,.3);
+  }
+  .hero-names .amp{
+    font-weight:300;
+    opacity:.85;
+    padding:0 .2em;
+  }
+  .hero-subline{
+    margin-top:.9rem;
+    font-size:.9rem;
+    letter-spacing:.5em;
+    text-transform:uppercase;
+    font-weight:400;
+    color:var(--beige);
+    opacity:.85;
+  }
+
+  /* FLOW — degradado continuo lavanda a beige */
+  .flow{
+    background:linear-gradient(180deg, var(--lavender) 0%, var(--beige) 55%);
+  }
+
+  section{
+    padding:9vh 6vw;
+    text-align:center;
+  }
+
+  .divider{
+    width:46px; height:2px;
+    background:var(--lavender-deep);
+    margin:0 auto 2rem;
+  }
+
+  /* DATE + COUNTDOWN */
+  .datebox{
+    padding-top:11vh;
+    color:#2f2838;
+  }
+  .date-figures{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:clamp(.6rem,3vw,2rem);
+    flex-wrap:wrap;
+  }
+  .date-figures .num{
+    font-weight:600;
+    font-size:clamp(2.6rem,9vw,4.6rem);
+    line-height:1;
+    color:var(--beige);
+  }
+  .date-figures .sep{
+    width:7px; height:7px;
+    border-radius:50%;
+    background:var(--beige);
+    opacity:.6;
+  }
+  .date-word{
+    margin-top:.8rem;
+    font-size:.85rem;
+    letter-spacing:.24em;
+    text-transform:uppercase;
+    font-weight:500;
+    color:var(--beige);
+  }
+  #countdown{
+    margin-top:2.8rem;
+    display:flex;
+    justify-content:center;
+    gap:clamp(1.4rem,5vw,3.2rem);
+    flex-wrap:wrap;
+  }
+  #countdown .n{
+    font-size:clamp(2rem,6vw,2.6rem);
+    font-weight:600;
+    color:#2f2838;
+    line-height:1;
+  }
+  #countdown .l{
+    font-size:.62rem;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+    margin-top:.5rem;
+    font-weight:500;
+    color:rgba(47,40,56,.65);
+  }
+
+  /* LOCATION */
+  .place h2{
+    font-size:clamp(1.5rem, 4vw, 2.1rem);
+    font-weight:500;
+  }
+  .place .venue{
+    margin-top:.7rem;
+    font-size:clamp(1.6rem,4vw,2.3rem);
+    font-weight:600;
+    color:var(--lavender-deep);
+  }
+  .place p{
+    margin-top:.5rem;
+    color:#6a5d80;
+    font-size:.95rem;
+    letter-spacing:.05em;
+  }
+  .map-link{
+    display:inline-block;
+    margin-top:1.8rem;
+    padding:.8rem 2.2rem;
+    border-radius:999px;
+    background:var(--ink);
+    text-decoration:none;
+    color:var(--beige);
+    font-size:.72rem;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    font-weight:600;
+    transition:.25s;
+  }
+  .map-link:hover{ background:var(--lavender-deep); }
+
+  /* RSVP */
+  .rsvp h2{
+    font-size:clamp(1.5rem, 4vw, 2.1rem);
+    font-weight:500;
+  }
+  .rsvp p{
+    margin-top:.6rem;
+    color:#6a5d80;
+    font-size:.9rem;
+    max-width:38ch;
+    margin-left:auto; margin-right:auto;
+  }
+  .rsvp form{
+    margin-top:2.2rem;
+    display:flex;
+    flex-direction:column;
+    gap:1rem;
+    max-width:360px;
+    margin-left:auto; margin-right:auto;
+    text-align:left;
+  }
+  .rsvp label{
+    font-size:.65rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--lavender-deep);
+    font-weight:600;
+    margin-bottom:.4rem;
+    display:block;
+  }
+  .rsvp input[type="text"],
+  .rsvp select,
+  .rsvp textarea{
+    width:100%;
+    font-family:'Montserrat', sans-serif;
+    font-size:.9rem;
+    font-weight:400;
+    color:var(--ink);
+    background:rgba(255,255,255,.5);
+    border:1px solid rgba(69,59,82,.2);
+    border-radius:10px;
+    padding:.7rem .9rem;
+  }
+  .rsvp textarea{ resize:vertical; min-height:70px; }
+  .rsvp button{
+    margin-top:.6rem;
+    padding:.85rem 2.2rem;
+    border:none;
+    border-radius:999px;
+    background:var(--ink);
+    color:var(--beige);
+    font-family:'Montserrat', sans-serif;
+    font-size:.72rem;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    font-weight:600;
+    cursor:pointer;
+    transition:.25s;
+  }
+  .rsvp button:hover{ background:var(--lavender-deep); }
+
+  footer{
+    padding:6vh 6vw 8vh;
+    text-align:center;
+    color:#8f8298;
+  }
+  footer .names-small{
+    font-size:1.05rem;
+    font-weight:500;
+    color:var(--ink);
+    display:block;
+    margin-bottom:.5rem;
+  }
+  footer small{
+    display:block;
+    margin-top:1.6rem;
+    font-size:.62rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:#a99cb0;
+  }
+</style>
+</head>
+<body>
+
+<div class="invite">
+
+  <div class="hero">
+    <div class="hero-text">
+      <h1 class="hero-names">Cris<span class="amp">&amp;</span>Juls</h1>
+      <div class="hero-subline">Nos casamos</div>
+    </div>
+    <img src="cris-juls-foto.jpg" alt="Cris y Juls">
+  </div>
+
+  <div class="flow">
+    <section class="datebox">
+      <div class="date-figures">
+        <span class="num">25</span>
+        <span class="sep"></span>
+        <span class="num">09</span>
+        <span class="sep"></span>
+        <span class="num">27</span>
+      </div>
+      <div class="date-word">25 de septiembre de 2027</div>
+
+      <div id="countdown">
+        <div class="box"><div class="n" id="cd-days">–</div><div class="l">Días</div></div>
+        <div class="box"><div class="n" id="cd-hours">–</div><div class="l">Horas</div></div>
+        <div class="box"><div class="n" id="cd-min">–</div><div class="l">Min</div></div>
+        <div class="box"><div class="n" id="cd-sec">–</div><div class="l">Seg</div></div>
+      </div>
+    </section>
+
+    <section class="place">
+      <div class="divider"></div>
+      <h2>¿Dónde?</h2>
+      <div class="venue">Els Comdals</div>
+      <p>Cervera</p>
+      <a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Els+Comdals+Cervera" target="_blank" rel="noopener">Ver ubicación</a>
+    </section>
+
+    <section class="rsvp">
+      <div class="divider"></div>
+      <h2>Confirmar asistencia</h2>
+      <form id="rsvp-form" action="https://script.google.com/macros/s/AKfycbwXixXNjf-f1MbQNTDHuHSbEObRwuj8xMzb5iMMY-QsjI0g0G0cR63XBep3gSF_wLrRTw/exec" method="POST" target="hidden_iframe">
+        <div>
+          <label for="rsvp-name">Nombre de contacto</label>
+          <input type="text" id="rsvp-name" name="nombre" required>
+        </div>
+        <div>
+          <label for="rsvp-attend">¿Vendréis?</label>
+          <select id="rsvp-attend" name="asistencia">
+            <option value="Sí, allí estaremos">Sí, allí estaremos</option>
+            <option value="No podremos ir">No podremos ir</option>
+          </select>
+        </div>
+        <div>
+          <label for="rsvp-count">Número de personas (incluido tú)</label>
+          <input type="text" id="rsvp-count" name="num_personas" placeholder="Ej: 4">
+        </div>
+        <div>
+          <label for="rsvp-names">Nombres de todos los asistentes</label>
+          <textarea id="rsvp-names" name="nombres_asistentes" placeholder="Ej: Marta, Juan, Sofía (8 años), Pau (5 años)"></textarea>
+        </div>
+        <div>
+          <label for="rsvp-allergy">Alergias o intolerancias</label>
+          <textarea id="rsvp-allergy" name="alergias" placeholder="Indica el nombre de quien la tenga, o pon 'Ninguna'"></textarea>
+        </div>
+        <button type="submit">Enviar confirmación</button>
+      </form>
+      <p id="rsvp-thanks" style="display:none; margin-top:1.4rem; color:#6a5d80; font-size:.9rem;"></p>
+      <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
+    </section>
+
+    <footer>
+      <span class="names-small">Cris &amp; Juls</span>
+      <small>Muy pronto, más detalles &middot; 25 · 09 · 2027 &middot; Els Comdals, Cervera</small>
+    </footer>
+  </div>
+
+</div>
+
+<script>
+  const weddingDate = new Date('2027-09-25T12:00:00');
+  function tick(){
+    const now = new Date();
+    let diff = weddingDate - now;
+    if(diff < 0) diff = 0;
+    const d = Math.floor(diff / (1000*60*60*24));
+    const h = Math.floor((diff / (1000*60*60)) % 24);
+    const m = Math.floor((diff / (1000*60)) % 60);
+    const s = Math.floor((diff / 1000) % 60);
+    document.getElementById('cd-days').textContent = d;
+    document.getElementById('cd-hours').textContent = String(h).padStart(2,'0');
+    document.getElementById('cd-min').textContent = String(m).padStart(2,'0');
+    document.getElementById('cd-sec').textContent = String(s).padStart(2,'0');
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  let rsvpSubmits = 0;
+  let rsvpAttendChoice = '';
+  const rsvpMessages = {
+    'Sí, allí estaremos': 'Nos hace muy felices poder contar con vosotros.',
+    'No podremos ir': 'Agradecemos vuestra sinceridad y vuestra respuesta. Nos vemos en otra ocasión.'
+  };
+
+  document.getElementById('rsvp-form').addEventListener('submit', function(){
+    rsvpAttendChoice = document.getElementById('rsvp-attend').value;
+  });
+
+  document.getElementById('hidden_iframe').addEventListener('load', function(){
+    rsvpSubmits++;
+    if(rsvpSubmits > 1){
+      document.getElementById('rsvp-form').style.display = 'none';
+      const thanks = document.getElementById('rsvp-thanks');
+      thanks.textContent = rsvpMessages[rsvpAttendChoice] || '¡Gracias! Hemos recibido vuestra confirmación.';
+      thanks.style.display = 'block';
+    }
+  });
+</script>
+</body>
+</html>
