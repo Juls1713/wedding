@@ -230,6 +230,11 @@
     padding:.7rem .9rem;
   }
   .rsvp textarea{ resize:vertical; min-height:70px; }
+  #rsvp-names-fields{
+    display:flex;
+    flex-direction:column;
+    gap:1rem;
+  }
   .rsvp button{
     margin-top:.6rem;
     padding:.85rem 2.2rem;
@@ -325,12 +330,16 @@
         </div>
         <div>
           <label for="rsvp-count">Número de personas (incluido tú)</label>
-          <input type="text" id="rsvp-count" name="num_personas" placeholder="Ej: 4">
+          <select id="rsvp-count" name="num_personas">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+          </select>
         </div>
-        <div>
-          <label for="rsvp-names">Nombres de todos los asistentes</label>
-          <textarea id="rsvp-names" name="nombres_asistentes" placeholder="Ej: Marta, Juan, Sofía (8 años), Pau (5 años)"></textarea>
-        </div>
+        <div id="rsvp-names-fields"></div>
+        <input type="hidden" id="rsvp-names-hidden" name="nombres_asistentes">
         <div>
           <label for="rsvp-allergy">Alergias o intolerancias</label>
           <textarea id="rsvp-allergy" name="alergias" placeholder="Indica el nombre de quien la tenga, o pon 'Ninguna'"></textarea>
@@ -367,25 +376,72 @@
   tick();
   setInterval(tick, 1000);
 
-  let rsvpSubmits = 0;
+  // Campos dinámicos de nombres según el número de personas
+  function buildNameFields(count){
+    const container = document.getElementById('rsvp-names-fields');
+    container.innerHTML = '';
+    if(count >= 2){
+      for(let i = 1; i <= count; i++){
+        const wrap = document.createElement('div');
+        const label = document.createElement('label');
+        label.setAttribute('for', 'rsvp-persona-' + i);
+        label.textContent = 'Nombre persona ' + i;
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.id = 'rsvp-persona-' + i;
+        input.required = true;
+        wrap.appendChild(label);
+        wrap.appendChild(input);
+        container.appendChild(wrap);
+      }
+    }
+  }
+  document.getElementById('rsvp-count').addEventListener('change', function(){
+    buildNameFields(parseInt(this.value, 10));
+  });
+  buildNameFields(parseInt(document.getElementById('rsvp-count').value, 10));
+
+  let rsvpFormSubmitted = false;
   let rsvpAttendChoice = '';
   const rsvpMessages = {
     'Sí, allí estaremos': 'Nos hace muy felices poder contar con vosotros.',
     'No podremos ir': 'Agradecemos vuestra sinceridad y vuestra respuesta. Nos vemos en otra ocasión.'
   };
 
-  document.getElementById('rsvp-form').addEventListener('submit', function(){
+  document.getElementById('rsvp-form').addEventListener('submit', function(e){
+    if(rsvpFormSubmitted){
+      // Ya se ha enviado: evita un segundo envío accidental
+      e.preventDefault();
+      return;
+    }
+
+    // Combina los nombres de todos los asistentes en un único campo
+    const count = parseInt(document.getElementById('rsvp-count').value, 10) || 1;
+    let names = [];
+    if(count >= 2){
+      for(let i = 1; i <= count; i++){
+        const f = document.getElementById('rsvp-persona-' + i);
+        names.push(f && f.value.trim() ? f.value.trim() : ('Persona ' + i));
+      }
+    } else {
+      names.push(document.getElementById('rsvp-name').value.trim());
+    }
+    document.getElementById('rsvp-names-hidden').value = names.join(', ');
+
+    rsvpFormSubmitted = true;
     rsvpAttendChoice = document.getElementById('rsvp-attend').value;
+    const btn = this.querySelector('button[type="submit"]');
+    if(btn){ btn.disabled = true; btn.textContent = 'Enviando...'; }
   });
 
   document.getElementById('hidden_iframe').addEventListener('load', function(){
-    rsvpSubmits++;
-    if(rsvpSubmits > 1){
-      document.getElementById('rsvp-form').style.display = 'none';
-      const thanks = document.getElementById('rsvp-thanks');
-      thanks.textContent = rsvpMessages[rsvpAttendChoice] || '¡Gracias! Hemos recibido vuestra confirmación.';
-      thanks.style.display = 'block';
-    }
+    // El primer "load" es el iframe vacío al cargar la página; solo nos interesa
+    // el que llega después de un envío real del formulario.
+    if(!rsvpFormSubmitted) return;
+    document.getElementById('rsvp-form').style.display = 'none';
+    const thanks = document.getElementById('rsvp-thanks');
+    thanks.textContent = rsvpMessages[rsvpAttendChoice] || '¡Gracias! Hemos recibido vuestra confirmación.';
+    thanks.style.display = 'block';
   });
 </script>
 </body>
