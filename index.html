@@ -339,7 +339,11 @@
           </select>
         </div>
         <div id="rsvp-names-fields"></div>
-        <input type="hidden" id="rsvp-names-hidden" name="nombres_asistentes">
+        <input type="hidden" id="rsvp-persona-hidden-1" name="persona1">
+        <input type="hidden" id="rsvp-persona-hidden-2" name="persona2">
+        <input type="hidden" id="rsvp-persona-hidden-3" name="persona3">
+        <input type="hidden" id="rsvp-persona-hidden-4" name="persona4">
+        <input type="hidden" id="rsvp-persona-hidden-5" name="persona5">
         <div>
           <label for="rsvp-allergy">Alergias o intolerancias</label>
           <textarea id="rsvp-allergy" name="alergias" placeholder="Indica el nombre de quien la tenga, o pon 'Ninguna'"></textarea>
@@ -415,18 +419,19 @@
       return;
     }
 
-    // Combina los nombres de todos los asistentes en un único campo
+    // Reparte cada nombre en su propio campo oculto (persona1 .. persona5)
     const count = parseInt(document.getElementById('rsvp-count').value, 10) || 1;
-    let names = [];
-    if(count >= 2){
-      for(let i = 1; i <= count; i++){
+    for(let i = 1; i <= 5; i++){
+      const hidden = document.getElementById('rsvp-persona-hidden-' + i);
+      if(count >= 2 && i <= count){
         const f = document.getElementById('rsvp-persona-' + i);
-        names.push(f && f.value.trim() ? f.value.trim() : ('Persona ' + i));
+        hidden.value = (f && f.value.trim()) ? f.value.trim() : ('Persona ' + i);
+      } else if(count === 1 && i === 1){
+        hidden.value = document.getElementById('rsvp-name').value.trim();
+      } else {
+        hidden.value = '';
       }
-    } else {
-      names.push(document.getElementById('rsvp-name').value.trim());
     }
-    document.getElementById('rsvp-names-hidden').value = names.join(', ');
 
     rsvpFormSubmitted = true;
     rsvpAttendChoice = document.getElementById('rsvp-attend').value;
